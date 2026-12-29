@@ -2,232 +2,432 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Umair Tariq Butt - Shopify Developer and Designer.">
-  <title>Umair Tariq Butt | Shopify Developer</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b09">
+<title>Umair Tariq Butt | Shopify Developer</title>
+<meta name="description" content="Umair Tariq Butt — Shopify Developer, Designer and eCommerce specialist.">
 
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Arial, sans-serif;
-      background: #0b0b0e;
-      color: #fff;
-      line-height: 1.6;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 22px 8%;
-      border-bottom: 1px solid #25252c;
-    }
-
-    .logo { font-size: 23px; font-weight: bold; }
-    .logo span { color: #a78bfa; }
-
-    nav a { margin-left: 24px; color: #ccc; }
-    nav a:hover { color: #a78bfa; }
-
-    .hero {
-      min-height: 82vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 80px 10%;
-    }
-
-    .tag {
-      color: #a78bfa;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      font-size: clamp(42px, 7vw, 76px);
-      line-height: 1.1;
-      margin: 20px 0;
-    }
-
-    h1 span { color: #a78bfa; }
-
-    .hero p {
-      max-width: 650px;
-      color: #aaa;
-      font-size: 18px;
-    }
-
-    .buttons { margin-top: 32px; }
-
-    .btn {
-      display: inline-block;
-      padding: 13px 25px;
-      border-radius: 7px;
-      background: #8b5cf6;
-      margin: 5px 10px 5px 0;
-      font-weight: bold;
-    }
-
-    .btn.secondary {
-      background: transparent;
-      border: 1px solid #555;
-    }
-
-    section { padding: 75px 10%; }
-
-    .section-title {
-      font-size: 36px;
-      margin-bottom: 30px;
-    }
-
-    .section-title span { color: #a78bfa; }
-
-    .about p { color: #aaa; max-width: 750px; }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: #15151b;
-      padding: 25px;
-      border: 1px solid #292932;
-      border-radius: 12px;
-      transition: .3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: #8b5cf6;
-    }
-
-    .card h3 { margin-bottom: 12px; }
-    .card p { color: #aaa; }
-
-    .contact {
-      text-align: center;
-      background: #121218;
-    }
-
-    .contact p { color: #aaa; margin-bottom: 20px; }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #777;
-      border-top: 1px solid #25252c;
-    }
-
-    @media(max-width: 600px) {
-      nav { flex-direction: column; gap: 12px; }
-      nav a { margin: 0 8px; font-size: 14px; }
-      .hero { min-height: 70vh; }
-      section { padding: 55px 7%; }
-    }
-  </style>
+:root {
+  --bg:#070b09;
+  --panel:#101713;
+  --green:#a4ffb0;
+  --white:#f3f7f2;
+  --muted:#929d95;
+  --line:rgba(255,255,255,.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);color:var(--white);
+ font-family:'DM Sans',sans-serif;overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+#scene{position:fixed;inset:0;z-index:-1;pointer-events:none}
+nav{
+ position:fixed;top:0;width:100%;z-index:20;
+ display:flex;justify-content:space-between;align-items:center;
+ padding:20px 8%;background:rgba(7,11,9,.75);
+ backdrop-filter:blur(18px);border-bottom:1px solid var(--line);
+}
+.logo{font-family:'Space Grotesk';font-size:22px;font-weight:700}
+.logo span{color:var(--green)}
+.links{display:flex;gap:30px;font-size:13px;color:#b9c2bb}
+.links a:hover{color:var(--green)}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+.hero{
+ min-height:100vh;padding:150px 10% 90px;
+ display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:40px;
+}
+.tag{
+ display:inline-flex;align-items:center;gap:10px;
+ border:1px solid var(--line);border-radius:30px;
+ padding:9px 16px;color:var(--green);font-size:12px;
+}
+.dot{width:7px;height:7px;background:var(--green);border-radius:50%;
+ box-shadow:0 0 15px var(--green)}
+h1{
+ font-family:'Space Grotesk';font-size:clamp(48px,7vw,88px);
+ line-height:1.03;letter-spacing:-5px;margin:28px 0;
+}
+h1 span{
+ color:transparent;-webkit-text-stroke:1px var(--green);
+}
+.intro{color:var(--muted);font-size:16px;max-width:530px;line-height:1.9}
+.actions{display:flex;gap:14px;margin-top:35px;flex-wrap:wrap}
+.btn{
+ padding:14px 23px;border-radius:7px;
+ background:var(--green);color:#07100a;font-weight:700;
+ font-size:13px;transition:.3s;display:inline-block;
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 35px #a4ffb033}
+.btn.outline{background:transparent;color:white;border:1px solid var(--line)}
+.visual{
+ height:480px;display:flex;align-items:center;justify-content:center;
+ perspective:1000px;position:relative;
+}
+.glow{
+ position:absolute;width:300px;height:300px;border-radius:50%;
+ background:#1bff6830;filter:blur(80px);
+}
+.orbit{
+ width:330px;height:330px;border:1px solid #a4ffb033;
+ border-radius:50%;position:absolute;animation:spin 16s linear infinite;
+}
+.orbit:before{
+ content:"";position:absolute;width:12px;height:12px;
+ background:var(--green);border-radius:50%;top:40px;left:35px;
+ box-shadow:0 0 25px var(--green);
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.laptop{
+ width:330px;height:225px;position:relative;z-index:2;
+ transform:rotateY(-13deg) rotateX(8deg);
+ animation:float 5s ease-in-out infinite;
+}
+@keyframes float{
+ 0%,100%{transform:translateY(0) rotateY(-13deg) rotateX(8deg)}
+ 50%{transform:translateY(-18px) rotateY(5deg) rotateX(3deg)}
+}
+.screen{
+ width:100%;height:205px;background:linear-gradient(145deg,#18271e,#07110a);
+ border:5px solid #526157;border-radius:13px;
+ box-shadow:0 0 50px #42ff7530;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:12px;
+}
+.screen small{color:var(--green);letter-spacing:4px;font-size:10px}
+.screen strong{font-family:'Space Grotesk';font-size:34px}
+.screen span{color:#9ba99d;font-size:11px}
+.base{
+ width:112%;height:12px;margin-left:-6%;
+ background:linear-gradient(#9ba99d,#39433c);
+ border-radius:2px 2px 14px 14px;
+}
+.float-card{
+ position:absolute;z-index:4;background:#16221a;
+ border:1px solid #a4ffb044;border-radius:12px;
+ padding:15px 18px;box-shadow:0 15px 50px #0008;
+ animation:float 5s ease-in-out infinite;
+}
+.float-card.one{top:70px;right:0}
+.float-card.two{bottom:55px;left:-10px;animation-delay:-2s}
+.float-card strong{color:var(--green);font-size:19px}
+.float-card small{display:block;color:var(--muted);font-size:10px}
+section{padding:110px 10%}
+.label{color:var(--green);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.heading{
+ font-family:'Space Grotesk';font-size:clamp(35px,5vw,55px);
+ letter-spacing:-2px;margin:15px 0 45px;
+}
+.heading span{color:var(--green)}
+.about-grid{
+ display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center;
+}
+.about-text{color:var(--muted);line-height:2;font-size:15px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.stat{
+ background:var(--panel);border:1px solid var(--line);
+ padding:27px;border-radius:14px;transition:.3s;
+}
+.stat:hover{transform:translateY(-6px);border-color:var(--green)}
+.stat strong{font-size:30px;color:var(--green);font-family:'Space Grotesk'}
+.stat p{color:var(--muted);font-size:12px;margin-top:7px}
+.cards{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.card{
+ background:linear-gradient(145deg,#142019,#0d120e);
+ border:1px solid var(--line);padding:30px;
+ border-radius:15px;transition:.4s;
+ transform-style:preserve-3d;
+}
+.card:hover{
+ transform:perspective(800px) rotateX(5deg) rotateY(-5deg) translateY(-8px);
+ border-color:#a4ffb080;
+ box-shadow:0 20px 50px #0007;
+}
+.card-icon{font-size:30px;margin-bottom:25px}
+.card h3{font-family:'Space Grotesk';font-size:19px;margin-bottom:12px}
+.card p{color:var(--muted);font-size:13px;line-height:1.8}
+.project{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:15px;overflow:hidden;transition:.4s;
+}
+.project:hover{transform:translateY(-8px);border-color:var(--green)}
+.project-art{
+ height:190px;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle,#285437,#0b130e 70%);
+ font-family:'Space Grotesk';font-size:30px;font-weight:700;
+ color:var(--green);
+}
+.project-info{padding:24px}
+.project-info p{color:var(--muted);font-size:13px;margin:8px 0}
+.project-info a{color:var(--green);font-size:12px}
+.skills{display:flex;gap:12px;flex-wrap:wrap}
+.skill{
+ padding:15px 23px;border:1px solid var(--line);
+ background:var(--panel);border-radius:8px;
+ color:#d9e4db;font-size:13px;transition:.3s;
+}
+.skill:hover{background:var(--green);color:#07100a;transform:translateY(-5px)}
+.contact{
+ text-align:center;background:radial-gradient(ellipse at center,#163421,#070b09 70%);
+ border:1px solid var(--line);border-radius:25px;padding:75px 20px;
+}
+.contact p{color:var(--muted);margin-bottom:25px}
+footer{
+ padding:35px 10%;display:flex;justify-content:space-between;
+ border-top:1px solid var(--line);color:var(--muted);font-size:12px;
+}
+.reveal{opacity:0;transform:translateY(35px);transition:1s}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:850px){
+ .hero{grid-template-columns:1fr;padding-top:145px}
+ .visual{height:400px}
+ .about-grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ nav{padding:18px 6%}
+ .links{display:none;position:absolute;top:65px;left:0;width:100%;
+ background:#101713;padding:25px;flex-direction:column}
+ .links.open{display:flex}
+ .menu{display:block}
+ .hero{padding:130px 7% 40px}
+ h1{letter-spacing:-3px}
+ .visual{height:350px;transform:scale(.85)}
+ section{padding:75px 7%}
+ .cards{grid-template-columns:1fr}
+ footer{flex-direction:column;gap:10px}
+}
+</style>
 </head>
 
 <body>
+<canvas id="scene"></canvas>
 
-  <nav>
-    <div class="logo">UMAIR<span>.</span></div>
-    <div>
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
+<nav>
+ <a href="#home" class="logo">UTB<span>.</span></a>
+ <div class="links" id="links">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#work">Projects</a>
+  <a href="#contact">Contact</a>
+ </div>
+ <button class="menu" onclick="document.getElementById('links').classList.toggle('open')">☰</button>
+</nav>
+
+<main>
+ <div class="hero" id="home">
+  <div>
+   <div class="tag"><span class="dot"></span> AVAILABLE FOR PROJECTS</div>
+   <h1>Crafting Digital<br><span>Experiences.</span></h1>
+   <p class="intro">
+    I'm Umair Tariq Butt — Shopify Developer & Designer.
+    I build modern, high-performing eCommerce experiences
+    that turn ideas into powerful digital businesses.
+   </p>
+   <div class="actions">
+    <a href="#work" class="btn">Explore My Work ↗</a>
+    <a href="#contact" class="btn outline">Let's Talk</a>
+   </div>
+  </div>
+
+  <div class="visual" id="visual">
+   <div class="glow"></div>
+   <div class="orbit"></div>
+   <div class="laptop">
+    <div class="screen">
+     <small>SHOPIFY DEVELOPMENT</small>
+     <strong>UTB<span style="color:#a4ffb0">.</span></strong>
+     <span>Design. Develop. Deliver.</span>
     </div>
-  </nav>
+    <div class="base"></div>
+   </div>
+   <div class="float-card one">
+    <strong>100%</strong><small>Responsive Design</small>
+   </div>
+   <div class="float-card two">
+    <strong>Shopify</strong><small>eCommerce Expert</small>
+   </div>
+  </div>
+ </div>
 
-  <main>
-    <div class="hero" id="home">
-      <div class="tag">Shopify Developer & Designer</div>
-      <h1>Building Better<br><span>Shopify Stores.</span></h1>
-      <p>
-        Hi, I'm Umair Tariq Butt. I create modern, responsive
-        and user-friendly Shopify experiences that help businesses
-        build a strong online presence.
-      </p>
-      <div class="buttons">
-        <a class="btn" href="#contact">Let's Work Together</a>
-        <a class="btn secondary" href="#services">Explore Services</a>
-      </div>
+ <section id="about" class="reveal">
+  <div class="label">INTRODUCTION</div>
+  <h2 class="heading">Building the <span>Future</span> of Commerce.</h2>
+  <div class="about-grid">
+   <p class="about-text">
+    I'm a Shopify Developer and Designer focused on creating
+    exceptional online shopping experiences. From custom themes
+    to advanced storefront functionality, I combine design and
+    technology to help brands grow online.
+    <br><br>
+    My goal is simple: create digital experiences that look
+    beautiful, work smoothly and make a lasting impression.
+   </p>
+   <div class="stats">
+    <div class="stat"><strong>2019</strong><p>Started Development</p></div>
+    <div class="stat"><strong>Shopify</strong><p>Core Expertise</p></div>
+    <div class="stat"><strong>100%</strong><p>Responsive Approach</p></div>
+    <div class="stat"><strong>UTB</strong><p>Personal Brand</p></div>
+   </div>
+  </div>
+ </section>
+
+ <section id="services" class="reveal">
+  <div class="label">WHAT I DO</div>
+  <h2 class="heading">My <span>Expertise.</span></h2>
+  <div class="cards">
+   <div class="card"><div class="card-icon">◈</div>
+    <h3>Shopify Development</h3>
+    <p>Professional Shopify storefronts built for performance and growth.</p>
+   </div>
+   <div class="card"><div class="card-icon">✳</div>
+    <h3>Theme Customization</h3>
+    <p>Custom sections, layouts and unique Shopify theme experiences.</p>
+   </div>
+   <div class="card"><div class="card-icon">◇</div>
+    <h3>Custom Features</h3>
+    <p>Interactive cart drawers, product features and custom functionality.</p>
+   </div>
+   <div class="card"><div class="card-icon">▣</div>
+    <h3>Store Design</h3>
+    <p>Modern visual design focused on usability and conversions.</p>
+   </div>
+   <div class="card"><div class="card-icon">⌘</div>
+    <h3>Frontend Development</h3>
+    <p>Clean HTML, CSS and JavaScript experiences.</p>
+   </div>
+   <div class="card"><div class="card-icon">↗</div>
+    <h3>Store Optimization</h3>
+    <p>Responsive improvements and better shopping experiences.</p>
+   </div>
+  </div>
+ </section>
+
+ <section id="work" class="reveal">
+  <div class="label">PORTFOLIO</div>
+  <h2 class="heading">Selected <span>Projects.</span></h2>
+  <div class="cards">
+   <div class="project">
+    <div class="project-art">JACOMIJN</div>
+    <div class="project-info">
+     <h3>Jacomijn</h3><p>Shopify storefront project.</p>
+     <a href="https://jacomijn.nl/" target="_blank">VIEW WEBSITE ↗</a>
     </div>
+   </div>
+   <div class="project">
+    <div class="project-art">BILLY MELBOURNE</div>
+    <div class="project-info">
+     <h3>Billy Melbourne</h3><p>eCommerce project.</p>
+     <a href="https://billymelbourne.com/" target="_blank">VIEW WEBSITE ↗</a>
+    </div>
+   </div>
+   <div class="project">
+    <div class="project-art">LOWELL SYDNEY</div>
+    <div class="project-info">
+     <h3>Lowell Sydney</h3><p>Shopify storefront project.</p>
+     <a href="https://lowellsydney.com/" target="_blank">VIEW WEBSITE ↗</a>
+    </div>
+   </div>
+  </div>
+ </section>
 
-    <section class="about" id="about">
-      <h2 class="section-title">About <span>Me</span></h2>
-      <p>
-        I'm a Shopify Developer and Designer focused on creating
-        beautiful storefronts, customizing Shopify themes and
-        improving the shopping experience. I enjoy turning ideas
-        into functional and professional eCommerce websites.
-      </p>
-    </section>
+ <section class="reveal">
+  <div class="label">TECHNOLOGIES</div>
+  <h2 class="heading">Tools & <span>Skills.</span></h2>
+  <div class="skills">
+   <span class="skill">Shopify</span>
+   <span class="skill">Liquid</span>
+   <span class="skill">JavaScript</span>
+   <span class="skill">HTML5</span>
+   <span class="skill">CSS3</span>
+   <span class="skill">React</span>
+   <span class="skill">Responsive Design</span>
+   <span class="skill">eCommerce</span>
+   <span class="skill">Theme Development</span>
+  </div>
+ </section>
 
-    <section id="services">
-      <h2 class="section-title">My <span>Services</span></h2>
-      <div class="cards">
-        <div class="card">
-          <h3>Shopify Store Development</h3>
-          <p>Modern and responsive Shopify store development.</p>
-        </div>
-        <div class="card">
-          <h3>Theme Customization</h3>
-          <p>Custom Shopify themes, sections and storefront layouts.</p>
-        </div>
-        <div class="card">
-          <h3>Custom Features</h3>
-          <p>Custom functionality and interactive shopping experiences.</p>
-        </div>
-        <div class="card">
-          <h3>Store Design</h3>
-          <p>Clean, professional and user-friendly eCommerce design.</p>
-        </div>
-      </div>
-    </section>
+ <section id="contact" class="reveal">
+  <div class="contact">
+   <div class="label">HAVE A PROJECT?</div>
+   <h2 class="heading">Let's Create Something <span>Extraordinary.</span></h2>
+   <p>Let's turn your next idea into a powerful digital experience.</p>
+   <a class="btn" href="https://www.linkedin.com/in/umairtariqbutt/" target="_blank">Connect With Me ↗</a>
+  </div>
+ </section>
+</main>
 
-    <section>
-      <h2 class="section-title">Selected <span>Work</span></h2>
-      <div class="cards">
-        <div class="card">
-          <h3>Jacomijn</h3>
-          <p>Shopify portfolio project.</p>
-          <a href="https://jacomijn.nl/" target="_blank">Visit Website →</a>
-        </div>
-        <div class="card">
-          <h3>Billy Melbourne</h3>
-          <p>Shopify portfolio project.</p>
-          <a href="https://billymelbourne.com/" target="_blank">Visit Website →</a>
-        </div>
-        <div class="card">
-          <h3>Lowell Sydney</h3>
-          <p>Shopify portfolio project.</p>
-          <a href="https://lowellsydney.com/" target="_blank">Visit Website →</a>
-        </div>
-      </div>
-    </section>
+<footer>
+ <span>© 2026 Umair Tariq Butt. All Rights Reserved.</span>
+ <span>Designed & Developed by UTB.</span>
+</footer>
 
-    <section class="contact" id="contact">
-      <h2 class="section-title">Let's Build Something <span>Great</span></h2>
-      <p>Have a Shopify project in mind? Let's talk.</p>
-      <a class="btn" href="https://www.linkedin.com/in/umairtariqbutt/">
-        Contact Me on LinkedIn
-      </a>
-    </section>
-  </main>
+<script>
+const canvas=document.getElementById('scene');
+const ctx=canvas.getContext('2d');
+let particles=[];
+let mouse={x:0,y:0};
 
-  <footer>
-    © 2026 Umair Tariq Butt. All Rights Reserved.
-  </footer>
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+ particles=Array.from({length:65},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*1.8+.4,
+  vx:(Math.random()-.5)*.35,
+  vy:(Math.random()-.5)*.35
+ }));
+}
+window.addEventListener('resize',resize);
+window.addEventListener('mousemove',e=>{
+ mouse.x=(e.clientX/window.innerWidth-.5)*20;
+ mouse.y=(e.clientY/window.innerHeight-.5)*20;
+});
+resize();
 
+function animate(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach(p=>{
+  p.x+=p.vx;p.y+=p.vy;
+  if(p.x<0||p.x>canvas.width)p.vx*=-1;
+  if(p.y<0||p.y>canvas.height)p.vy*=-1;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle='rgba(164,255,176,.55)';
+  ctx.fill();
+ });
+ requestAnimationFrame(animate);
+}
+animate();
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting)entry.target.classList.add('show');
+ });
+},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+const visual=document.getElementById('visual');
+visual.addEventListener('mousemove',e=>{
+ const r=visual.getBoundingClientRect();
+ const x=(e.clientX-r.left)/r.width-.5;
+ const y=(e.clientY-r.top)/r.height-.5;
+ visual.querySelector('.laptop').style.transform=
+  `rotateY(${-13+x*25}deg) rotateX(${8-y*20}deg)`;
+});
+visual.addEventListener('mouseleave',()=>{
+ visual.querySelector('.laptop').style.transform='';
+});
+</script>
 </body>
 </html>
